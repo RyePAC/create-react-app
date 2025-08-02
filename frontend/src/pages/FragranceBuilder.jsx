@@ -1,0 +1,392 @@
+import React, { useState, useEffect } from 'react';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Separator } from '../components/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { toast } from '../hooks/use-toast';
+import { scentCategories, bottleDesigns, concentrationLevels, labelColors, calculatePrice } from '../data/mock';
+import { Plus, Minus, Sparkles, Palette, ShoppingCart, Save } from 'lucide-react';
+
+export const FragranceBuilder = () => {
+  const [selectedNotes, setSelectedNotes] = useState({ top: [], middle: [], base: [] });
+  const [selectedBottle, setSelectedBottle] = useState('classic');
+  const [concentration, setConcentration] = useState('edt');
+  const [fragranceName, setFragranceName] = useState('');
+  const [labelText, setLabelText] = useState('');
+  const [labelColor, setLabelColor] = useState('black');
+  const [currentPrice, setCurrentPrice] = useState(0);
+
+  useEffect(() => {
+    const price = calculatePrice(selectedNotes, selectedBottle, concentration, labelText.length > 0);
+    setCurrentPrice(price);
+  }, [selectedNotes, selectedBottle, concentration, labelText]);
+
+  const addNote = (noteId, category) => {
+    if (selectedNotes[category].length >= 3) {
+      toast({
+        title: "Maximum notes reached",
+        description: `You can select up to 3 ${category} notes.`,
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    if (!selectedNotes[category].includes(noteId)) {
+      setSelectedNotes(prev => ({
+        ...prev,
+        [category]: [...prev[category], noteId]
+      }));
+    }
+  };
+
+  const removeNote = (noteId, category) => {
+    setSelectedNotes(prev => ({
+      ...prev,
+      [category]: prev[category].filter(id => id !== noteId)
+    }));
+  };
+
+  const saveFragrance = () => {
+    if (selectedNotes.top.length === 0 && selectedNotes.middle.length === 0 && selectedNotes.base.length === 0) {
+      toast({
+        title: "No notes selected",
+        description: "Please select at least one scent note to create your fragrance.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    toast({
+      title: "Fragrance Saved!",
+      description: `${fragranceName || 'Your custom fragrance'} has been saved to your collection.`
+    });
+  };
+
+  const addToCart = () => {
+    if (selectedNotes.top.length === 0 && selectedNotes.middle.length === 0 && selectedNotes.base.length === 0) {
+      toast({
+        title: "No notes selected",
+        description: "Please select at least one scent note before adding to cart.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    toast({
+      title: "Added to Cart!",
+      description: `${fragranceName || 'Your custom fragrance'} has been added to your cart for $${currentPrice}.`
+    });
+  };
+
+  const renderNoteSelection = (category, categoryNotes) => (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="font-semibold text-stone-800 capitalize">{category} Notes</h3>
+        <Badge variant="outline">{selectedNotes[category].length}/3</Badge>
+      </div>
+      <div className="grid gap-3">
+        {categoryNotes.map(note => {
+          const isSelected = selectedNotes[category].includes(note.id);
+          return (
+            <Card 
+              key={note.id} 
+              className={`cursor-pointer transition-all duration-200 ${
+                isSelected ? 'ring-2 ring-amber-500 bg-amber-50' : 'hover:shadow-md hover:bg-stone-50'
+              }`}
+              onClick={() => isSelected ? removeNote(note.id, category) : addNote(note.id, category)}
+            >
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2">
+                      <h4 className="font-medium text-stone-800">{note.name}</h4>
+                      <Badge variant={isSelected ? "default" : "secondary"} className="text-xs">
+                        {note.category}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-stone-600 mt-1">{note.description}</p>
+                    <p className="text-xs text-stone-500 mt-1">Intensity: {note.intensity}</p>
+                  </div>
+                  <Button 
+                    size="sm" 
+                    variant={isSelected ? "destructive" : "outline"}
+                    className="ml-4"
+                  >
+                    {isSelected ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen py-8 px-4">
+      <div className="container mx-auto max-w-6xl">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-stone-800 mb-4">Create Your Signature Fragrance</h1>
+          <p className="text-stone-600 max-w-2xl mx-auto">
+            Design your perfect scent by selecting premium notes, customizing your bottle, and choosing concentration levels.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Panel - Creation Process */}
+          <div className="lg:col-span-2 space-y-6">
+            <Tabs defaultValue="notes" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="notes" className="flex items-center space-x-2">
+                  <Sparkles className="h-4 w-4" />
+                  <span>Notes</span>
+                </TabsTrigger>
+                <TabsTrigger value="bottle" className="flex items-center space-x-2">
+                  <Palette className="h-4 w-4" />
+                  <span>Bottle</span>
+                </TabsTrigger>
+                <TabsTrigger value="details" className="flex items-center space-x-2">
+                  <Save className="h-4 w-4" />
+                  <span>Details</span>
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="notes" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Select Your Scent Notes</CardTitle>
+                    <CardDescription>
+                      Choose up to 3 notes from each category to create your unique fragrance pyramid.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-8">
+                    {renderNoteSelection('top', scentCategories.top)}
+                    <Separator />
+                    {renderNoteSelection('middle', scentCategories.middle)}
+                    <Separator />
+                    {renderNoteSelection('base', scentCategories.base)}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="bottle" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Customize Your Bottle</CardTitle>
+                    <CardDescription>
+                      Choose your bottle design and personalize with custom labels.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div>
+                      <Label className="text-base font-medium">Bottle Design</Label>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                        {bottleDesigns.map(bottle => (
+                          <Card 
+                            key={bottle.id}
+                            className={`cursor-pointer transition-all duration-200 ${
+                              selectedBottle === bottle.id ? 'ring-2 ring-amber-500 bg-amber-50' : 'hover:shadow-md'
+                            }`}
+                            onClick={() => setSelectedBottle(bottle.id)}
+                          >
+                            <CardContent className="p-4 text-center">
+                              <div className="text-3xl mb-2">{bottle.preview}</div>
+                              <h4 className="font-medium text-stone-800 text-sm">{bottle.name}</h4>
+                              <p className="text-xs text-stone-600">+${bottle.price}</p>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="label-text" className="text-base font-medium">Custom Label Text</Label>
+                        <Input 
+                          id="label-text"
+                          placeholder="Enter label text"
+                          value={labelText}
+                          onChange={(e) => setLabelText(e.target.value)}
+                          className="mt-2"
+                        />
+                        <p className="text-xs text-stone-500 mt-1">+$15 for custom labels</p>
+                      </div>
+                      
+                      <div>
+                        <Label className="text-base font-medium">Label Color</Label>
+                        <Select value={labelColor} onValueChange={setLabelColor}>
+                          <SelectTrigger className="mt-2">
+                            <SelectValue placeholder="Choose color" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {labelColors.map(color => (
+                              <SelectItem key={color.id} value={color.id}>
+                                <div className="flex items-center space-x-2">
+                                  <div 
+                                    className="w-4 h-4 rounded-full border"
+                                    style={{ backgroundColor: color.color }}
+                                  />
+                                  <span>{color.name}</span>
+                                </div>
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="details" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Fragrance Details</CardTitle>
+                    <CardDescription>
+                      Name your fragrance and choose the concentration level.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div>
+                      <Label htmlFor="fragrance-name" className="text-base font-medium">Fragrance Name</Label>
+                      <Input 
+                        id="fragrance-name"
+                        placeholder="Enter a name for your fragrance"
+                        value={fragranceName}
+                        onChange={(e) => setFragranceName(e.target.value)}
+                        className="mt-2"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-base font-medium">Concentration Level</Label>
+                      <div className="grid gap-3 mt-3">
+                        {concentrationLevels.map(level => (
+                          <Card 
+                            key={level.id}
+                            className={`cursor-pointer transition-all duration-200 ${
+                              concentration === level.id ? 'ring-2 ring-amber-500 bg-amber-50' : 'hover:shadow-md'
+                            }`}
+                            onClick={() => setConcentration(level.id)}
+                          >
+                            <CardContent className="p-4">
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <h4 className="font-medium text-stone-800">{level.name}</h4>
+                                  <p className="text-sm text-stone-600">{level.description}</p>
+                                  <Badge variant="outline" className="mt-1 text-xs">{level.strength}</Badge>
+                                </div>
+                                <div className="text-right">
+                                  <p className="font-medium text-stone-800">
+                                    {level.price > 0 ? `+$${level.price}` : 'Included'}
+                                  </p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          {/* Right Panel - Preview & Actions */}
+          <div className="space-y-6">
+            <Card className="sticky top-24">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Sparkles className="h-5 w-5 text-amber-600" />
+                  <span>Your Creation</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-medium text-stone-800 mb-2">
+                    {fragranceName || 'Untitled Fragrance'}
+                  </h3>
+                  <div className="space-y-2 text-sm">
+                    {selectedNotes.top.length > 0 && (
+                      <div>
+                        <span className="font-medium text-stone-700">Top: </span>
+                        <span className="text-stone-600">
+                          {selectedNotes.top.map(id => 
+                            scentCategories.top.find(n => n.id === id)?.name
+                          ).join(', ')}
+                        </span>
+                      </div>
+                    )}
+                    {selectedNotes.middle.length > 0 && (
+                      <div>
+                        <span className="font-medium text-stone-700">Middle: </span>
+                        <span className="text-stone-600">
+                          {selectedNotes.middle.map(id => 
+                            scentCategories.middle.find(n => n.id === id)?.name
+                          ).join(', ')}
+                        </span>
+                      </div>
+                    )}
+                    {selectedNotes.base.length > 0 && (
+                      <div>
+                        <span className="font-medium text-stone-700">Base: </span>
+                        <span className="text-stone-600">
+                          {selectedNotes.base.map(id => 
+                            scentCategories.base.find(n => n.id === id)?.name
+                          ).join(', ')}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-stone-600">Bottle:</span>
+                    <span className="text-stone-800">{bottleDesigns.find(b => b.id === selectedBottle)?.name}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-stone-600">Concentration:</span>
+                    <span className="text-stone-800">{concentrationLevels.find(c => c.id === concentration)?.name}</span>
+                  </div>
+                  {labelText && (
+                    <div className="flex justify-between">
+                      <span className="text-stone-600">Label:</span>
+                      <span className="text-stone-800">"{labelText}"</span>
+                    </div>
+                  )}
+                </div>
+
+                <Separator />
+
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-stone-800 mb-1">${currentPrice}</div>
+                  <p className="text-xs text-stone-600">50ml bottle</p>
+                </div>
+
+                <div className="space-y-3">
+                  <Button onClick={saveFragrance} variant="outline" className="w-full">
+                    <Save className="mr-2 h-4 w-4" />
+                    Save to Collection
+                  </Button>
+                  <Button onClick={addToCart} className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0">
+                    <ShoppingCart className="mr-2 h-4 w-4" />
+                    Add to Cart
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
