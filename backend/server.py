@@ -211,6 +211,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    """Initialize database with static data on startup"""
+    try:
+        await fragrance_service.init_data()
+        logger.info("Database initialized successfully")
+    except Exception as e:
+        logger.error(f"Failed to initialize database: {e}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
