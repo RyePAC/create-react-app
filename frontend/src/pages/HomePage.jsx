@@ -116,8 +116,8 @@ export const HomePage = () => {
       <section className="py-16 px-4 bg-gradient-to-b from-slate-900 to-zinc-900">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">What Our Creators Say</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-display font-bold text-white mb-4 tracking-tight">What Our Creators Say</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto font-body">
               Join thousands of satisfied customers who've created their perfect fragrance
             </p>
           </div>
@@ -130,13 +130,13 @@ export const HomePage = () => {
                       <span key={i} className="text-cyan-400 text-sm">★</span>
                     ))}
                   </div>
-                  <CardTitle className="text-lg font-semibold text-white">{testimonial.name}</CardTitle>
-                  <Badge variant="outline" className="w-fit text-xs border-slate-600 text-slate-400">
+                  <CardTitle className="text-lg font-display font-semibold text-white">{testimonial.name}</CardTitle>
+                  <Badge variant="outline" className="w-fit text-xs border-slate-600 text-slate-400 font-mono">
                     Created: {testimonial.fragrance}
                   </Badge>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-slate-300 italic">"{testimonial.comment}"</p>
+                  <p className="text-slate-300 italic font-body leading-relaxed">"{testimonial.comment}"</p>
                 </CardContent>
               </Card>
             ))}
