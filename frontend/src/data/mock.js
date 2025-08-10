@@ -50,6 +50,141 @@ export const labelColors = [
   { id: 'burgundy', name: 'Burgundy', color: '#722F37' }
 ];
 
+export const signatureFragrances = [
+  {
+    id: 'urban-noir',
+    name: 'Urban Noir',
+    type: 'signature',
+    category: 'Unisex',
+    price: 145,
+    originalPrice: 165,
+    description: 'A sophisticated blend that captures the essence of city nights with bergamot, black pepper, and smoky cedar.',
+    longDescription: 'Urban Noir embodies the mysterious allure of metropolitan evenings. Opening with crisp bergamot and electric mint, it evolves into a heart of black pepper and geranium before settling into a base of smoky cedar and magnetic musk. Perfect for the modern urban dweller who commands attention.',
+    notes: {
+      top: ['bergamot', 'mint'],
+      middle: ['geranium', 'cardamom'],
+      base: ['cedar', 'musk']
+    },
+    bottle: 'diamond',
+    concentration: 'edp',
+    image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400',
+    bestseller: true,
+    rating: 4.8,
+    reviews: 247,
+    tags: ['Bold', 'Night', 'Sophisticated', 'Unisex']
+  },
+  {
+    id: 'electric-dreams',
+    name: 'Electric Dreams',
+    type: 'signature',
+    category: 'For Him',
+    price: 125,
+    originalPrice: 145,
+    description: 'An energizing fusion of citrus and spice that electrifies the senses with grapefruit, cinnamon, and amber.',
+    longDescription: 'Electric Dreams pulses with modern energy and confidence. Bright grapefruit and zesty lemon create an invigorating opening, while warm cinnamon and exotic cardamom provide masculine depth. The base of rich amber and smooth sandalwood leaves a lasting impression of power and sophistication.',
+    notes: {
+      top: ['grapefruit', 'lemon'],
+      middle: ['cinnamon', 'cardamom'],  
+      base: ['amber', 'sandalwood']
+    },
+    bottle: 'modern',
+    concentration: 'edt',
+    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400',
+    bestseller: false,
+    rating: 4.6,
+    reviews: 189,
+    tags: ['Energetic', 'Masculine', 'Citrus', 'Confident']
+  },
+  {
+    id: 'midnight-bloom',
+    name: 'Midnight Bloom',
+    type: 'signature', 
+    category: 'For Her',
+    price: 155,
+    originalPrice: 175,
+    description: 'An intoxicating floral symphony featuring jasmine, rose, and vanilla that blooms in the darkness.',
+    longDescription: 'Midnight Bloom captures the intoxicating beauty of flowers that open under moonlight. Delicate lavender and fresh bergamot give way to a heart of passionate jasmine and romantic rose. The base of creamy vanilla and sensual musk creates an unforgettable feminine presence that lingers like a beautiful memory.',
+    notes: {
+      top: ['lavender', 'bergamot'],
+      middle: ['jasmine', 'rose'],
+      base: ['vanilla', 'musk']
+    },
+    bottle: 'vintage',
+    concentration: 'edp',
+    image: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d75?w=400',
+    bestseller: true,
+    rating: 4.9,
+    reviews: 312,
+    tags: ['Floral', 'Romantic', 'Evening', 'Feminine']
+  },
+  {
+    id: 'cyber-zen',
+    name: 'Cyber Zen',
+    type: 'signature',
+    category: 'Unisex',
+    price: 135,
+    originalPrice: 155,
+    description: 'A balanced fusion of technology and nature with mint, ylang-ylang, and patchouli for digital nomads.',
+    longDescription: 'Cyber Zen represents the perfect balance between digital innovation and natural harmony. Cool mint and aromatic basil create a refreshing tech-inspired opening, while exotic ylang-ylang and warm cinnamon provide human connection. The earthy base of patchouli and smooth sandalwood grounds this modern masterpiece.',
+    notes: {
+      top: ['mint', 'basil'],
+      middle: ['ylang-ylang', 'cinnamon'],
+      base: ['patchouli', 'sandalwood']
+    },
+    bottle: 'round',
+    concentration: 'edp',
+    image: 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400',
+    bestseller: false,
+    rating: 4.7,
+    reviews: 156,
+    tags: ['Balanced', 'Modern', 'Zen', 'Tech-Inspired']
+  },
+  {
+    id: 'neon-nights',
+    name: 'Neon Nights',
+    type: 'signature',
+    category: 'For Him',
+    price: 165,
+    originalPrice: 185,
+    description: 'An electric clubbing scent with grapefruit, black pepper, and smoky amber for night owls.',
+    longDescription: 'Neon Nights captures the electric energy of city nightlife. Vibrant grapefruit and cooling mint create an energizing rush, while spicy black pepper and warm cardamom fuel the night. The intense base of smoky amber and mysterious patchouli ensures you\'ll be remembered long after last call.',
+    notes: {
+      top: ['grapefruit', 'mint'],
+      middle: ['cardamom', 'cinnamon'], 
+      base: ['amber', 'patchouli']
+    },
+    bottle: 'diamond',
+    concentration: 'parfum',
+    image: 'https://images.unsplash.com/photo-1565548192-b5b9c0b1a3f5?w=400',
+    bestseller: false,
+    rating: 4.5,
+    reviews: 203,
+    tags: ['Intense', 'Nightlife', 'Electric', 'Bold']
+  },
+  {
+    id: 'digital-rose',
+    name: 'Digital Rose',
+    type: 'signature',
+    category: 'For Her', 
+    price: 142,
+    originalPrice: 162,
+    description: 'A modern floral reinterpretation with rose, geranium, and cedar for the contemporary woman.',
+    longDescription: 'Digital Rose reimagines classic femininity for the digital age. Fresh lavender and bright lemon create a contemporary opening, while romantic rose and balanced geranium form the floral heart. The surprising base of masculine cedar and warm vanilla creates a complex, modern fragrance for confident women.',
+    notes: {
+      top: ['lavender', 'lemon'],
+      middle: ['rose', 'geranium'],
+      base: ['cedar', 'vanilla']
+    },
+    bottle: 'classic',
+    concentration: 'edp',
+    image: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=400',
+    bestseller: true,
+    rating: 4.8,
+    reviews: 278,
+    tags: ['Modern', 'Floral', 'Contemporary', 'Confident']
+  }
+];
+
 export const savedFragrances = [
   {
     id: '1',
