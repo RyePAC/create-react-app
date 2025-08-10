@@ -51,17 +51,17 @@ export const HomePage = () => {
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <div className="max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-6 bg-slate-800 text-cyan-400 border-cyan-500/20 hover:bg-slate-800">
+            <Badge variant="secondary" className="mb-6 bg-slate-800 text-cyan-400 border-cyan-500/20 hover:bg-slate-800 font-mono text-xs tracking-wider">
               <Zap className="h-3 w-3 mr-1" />
-              Premium Urban Fragrances
+              PREMIUM URBAN FRAGRANCES
             </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-black text-white mb-6 leading-none tracking-tight">
               Craft Your Own
-              <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="block text-gradient-urban text-glow">
                 Signature Fragrance
               </span>
             </h1>
-            <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed font-body font-light">
               Design custom colognes and perfumes with premium ingredients. Choose your scent notes, 
               customize your bottle, and create a fragrance that defines your urban edge.
             </p>
