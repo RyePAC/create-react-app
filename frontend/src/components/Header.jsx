@@ -21,9 +21,9 @@ export const Header = () => {
             </div>
             <div>
               <h1 className="text-xl font-display font-bold text-gradient-urban">
-                FragranceCraft
+                Scent Protocol
               </h1>
-              <p className="text-xs text-slate-400 font-mono tracking-wide">URBAN SIGNATURE SCENTS</p>
+              <p className="text-xs text-slate-400 font-mono tracking-wide">PRECISION FRAGRANCE TECHNOLOGY</p>
             </div>
           </Link>
 
