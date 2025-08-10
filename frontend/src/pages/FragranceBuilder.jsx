@@ -192,10 +192,14 @@ export const FragranceBuilder = () => {
           {/* Left Panel - Creation Process */}
           <div className="lg:col-span-2 space-y-6">
             <Tabs defaultValue="notes" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 bg-slate-800 border-slate-700">
+              <TabsList className="grid w-full grid-cols-4 bg-slate-800 border-slate-700">
                 <TabsTrigger value="notes" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
                   <Sparkles className="h-4 w-4" />
                   <span>Notes</span>
+                </TabsTrigger>
+                <TabsTrigger value="fixatives" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
+                  <Droplet className="h-4 w-4" />
+                  <span>Longevity</span>
                 </TabsTrigger>
                 <TabsTrigger value="bottle" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
                   <Palette className="h-4 w-4" />
