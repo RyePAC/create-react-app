@@ -131,8 +131,8 @@ export const FragranceBuilder = () => {
     <div className="min-h-screen py-8 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-stone-800 mb-4">Create Your Signature Fragrance</h1>
-          <p className="text-stone-600 max-w-2xl mx-auto">
+          <h1 className="text-4xl font-bold text-white mb-4">Create Your Signature Fragrance</h1>
+          <p className="text-slate-400 max-w-2xl mx-auto">
             Design your perfect scent by selecting premium notes, customizing your bottle, and choosing concentration levels.
           </p>
         </div>
@@ -141,34 +141,34 @@ export const FragranceBuilder = () => {
           {/* Left Panel - Creation Process */}
           <div className="lg:col-span-2 space-y-6">
             <Tabs defaultValue="notes" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="notes" className="flex items-center space-x-2">
+              <TabsList className="grid w-full grid-cols-3 bg-slate-800 border-slate-700">
+                <TabsTrigger value="notes" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
                   <Sparkles className="h-4 w-4" />
                   <span>Notes</span>
                 </TabsTrigger>
-                <TabsTrigger value="bottle" className="flex items-center space-x-2">
+                <TabsTrigger value="bottle" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
                   <Palette className="h-4 w-4" />
                   <span>Bottle</span>
                 </TabsTrigger>
-                <TabsTrigger value="details" className="flex items-center space-x-2">
+                <TabsTrigger value="details" className="flex items-center space-x-2 data-[state=active]:bg-slate-700 data-[state=active]:text-cyan-400">
                   <Save className="h-4 w-4" />
                   <span>Details</span>
                 </TabsTrigger>
               </TabsList>
 
               <TabsContent value="notes" className="space-y-6">
-                <Card>
+                <Card className="border-slate-700 bg-slate-800/50 backdrop-blur">
                   <CardHeader>
-                    <CardTitle>Select Your Scent Notes</CardTitle>
-                    <CardDescription>
+                    <CardTitle className="text-white">Select Your Scent Notes</CardTitle>
+                    <CardDescription className="text-slate-400">
                       Choose up to 3 notes from each category to create your unique fragrance pyramid.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-8">
                     {renderNoteSelection('top', scentCategories.top)}
-                    <Separator />
+                    <Separator className="bg-slate-700" />
                     {renderNoteSelection('middle', scentCategories.middle)}
-                    <Separator />
+                    <Separator className="bg-slate-700" />
                     {renderNoteSelection('base', scentCategories.base)}
                   </CardContent>
                 </Card>
