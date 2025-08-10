@@ -12,7 +12,7 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-stone-100">
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-zinc-900">
           <Header />
           <Routes>
             <Route path="/" element={<HomePage />} />
