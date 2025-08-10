@@ -85,7 +85,7 @@ export const premiumFixatives = [
     description: 'Invisible woody fixative that makes fragrances last 5-6 hours longer with magnetic appeal',
     longDescription: 'The legendary ISO E Super in oil form creates an invisible woody halo around your fragrance. Known for its magnetic properties, it extends wear time while adding subconscious appeal and sophistication to any blend.',
     price: 40,
-    longevityBoust: '5-6 hours',
+    longevityBoost: '5-6 hours',
     sillage: 'Subtle',
     premium: true,
     rarity: 'ultra-rare'
