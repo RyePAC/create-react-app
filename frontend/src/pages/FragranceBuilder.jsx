@@ -229,6 +229,173 @@ export const FragranceBuilder = () => {
                 </Card>
               </TabsContent>
 
+              <TabsContent value="fixatives" className="space-y-6">
+                <Card className="border-slate-700 bg-slate-800/50 backdrop-blur">
+                  <CardHeader>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <Crown className="h-5 w-5 text-amber-500" />
+                      <CardTitle className="text-white font-display">Premium Longevity Oils</CardTitle>
+                    </div>
+                    <CardDescription className="text-slate-400 font-body">
+                      Add professional-grade fixative oils to dramatically extend your fragrance's lasting power. 
+                      <span className="text-cyan-400"> Select up to 2 oils for maximum performance.</span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {/* Current Longevity Display */}
+                    <div className="mb-6 p-4 bg-gradient-to-r from-blue-600/10 to-cyan-600/10 border border-cyan-500/20 rounded-lg">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2">
+                          <Clock className="h-4 w-4 text-cyan-400" />
+                          <span className="text-white font-medium">Estimated Longevity:</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-cyan-400">{calculateTotalLongevity()}+ hours</div>
+                          <div className="text-xs text-slate-400">
+                            {selectedFixatives.length > 0 ? 'With Premium Oils' : 'Base Formula'}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Selected Fixatives */}
+                    {selectedFixatives.length > 0 && (
+                      <div className="mb-6">
+                        <h4 className="font-display font-medium text-white mb-3">Selected Longevity Enhancers:</h4>
+                        <div className="space-y-2">
+                          {selectedFixatives.map(fixativeId => {
+                            const fixative = premiumFixatives.find(f => f.id === fixativeId);
+                            return (
+                              <div key={fixativeId} className="flex items-center justify-between p-3 bg-cyan-500/10 border border-cyan-500/20 rounded-lg">
+                                <div className="flex items-center space-x-3">
+                                  <div className="p-1 bg-cyan-500/20 rounded">
+                                    <Droplet className="h-3 w-3 text-cyan-400" />
+                                  </div>
+                                  <div>
+                                    <div className="text-white font-medium text-sm">{fixative.name}</div>
+                                    <div className="text-cyan-400 text-xs">+{fixative.longevityBoost}</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-white font-mono text-sm">+${fixative.price}</span>
+                                  <Button 
+                                    size="sm" 
+                                    variant="destructive"
+                                    onClick={() => removeFixative(fixativeId)}
+                                    className="h-6 w-6 p-0"
+                                  >
+                                    <Minus className="h-3 w-3" />
+                                  </Button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Available Fixatives */}
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-display font-medium text-white">Premium Fixative Oils</h4>
+                        <Badge variant="outline" className="border-slate-600 text-slate-400 font-mono text-xs">
+                          {selectedFixatives.length}/2 selected
+                        </Badge>
+                      </div>
+
+                      {premiumFixatives.map(fixative => {
+                        const isSelected = selectedFixatives.includes(fixative.id);
+                        const getRarityColor = (rarity) => {
+                          switch(rarity) {
+                            case 'legendary': return 'from-amber-500 to-yellow-600';
+                            case 'ultra-rare': return 'from-purple-500 to-pink-600';
+                            case 'rare': return 'from-blue-500 to-cyan-600';
+                            default: return 'from-slate-500 to-slate-600';
+                          }
+                        };
+
+                        return (
+                          <Card 
+                            key={fixative.id}
+                            className={`cursor-pointer transition-all duration-200 ${
+                              isSelected 
+                                ? 'ring-2 ring-cyan-500 bg-cyan-500/10 border-cyan-500/20' 
+                                : 'hover:shadow-lg hover:bg-slate-700/50 border-slate-700 bg-slate-800/30'
+                            } ${selectedFixatives.length >= 2 && !isSelected ? 'opacity-50 cursor-not-allowed' : ''}`}
+                            onClick={() => {
+                              if (selectedFixatives.length >= 2 && !isSelected) return;
+                              isSelected ? removeFixative(fixative.id) : addFixative(fixative.id);
+                            }}
+                          >
+                            <CardContent className="p-4">
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1">
+                                  <div className="flex items-center space-x-2 mb-2">
+                                    <h5 className="font-display font-medium text-white tracking-tight">{fixative.name}</h5>
+                                    <Badge 
+                                      className={`text-xs font-mono bg-gradient-to-r ${getRarityColor(fixative.rarity)} text-white border-0`}
+                                    >
+                                      {fixative.rarity.replace('-', ' ').toUpperCase()}
+                                    </Badge>
+                                  </div>
+                                  
+                                  <p className="text-sm text-slate-400 font-body leading-relaxed mb-3">{fixative.description}</p>
+                                  
+                                  <div className="flex items-center space-x-4 text-xs">
+                                    <div className="flex items-center space-x-1">
+                                      <Clock className="h-3 w-3 text-cyan-400" />
+                                      <span className="text-cyan-400">+{fixative.longevityBoost}</span>
+                                    </div>
+                                    <div className="text-slate-500">
+                                      Sillage: {fixative.sillage}
+                                    </div>
+                                    <div className="text-slate-500">
+                                      {fixative.category}
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                <div className="flex flex-col items-end space-y-2 ml-4">
+                                  <div className="text-right">
+                                    <div className="text-lg font-bold text-white">+${fixative.price}</div>
+                                  </div>
+                                  <Button 
+                                    size="sm" 
+                                    variant={isSelected ? "destructive" : "outline"}
+                                    className={`${
+                                      isSelected 
+                                        ? "bg-red-600 hover:bg-red-700" 
+                                        : "border-slate-600 text-slate-300 hover:bg-slate-700"
+                                    } ${selectedFixatives.length >= 2 && !isSelected ? 'opacity-50' : ''}`}
+                                    disabled={selectedFixatives.length >= 2 && !isSelected}
+                                  >
+                                    {isSelected ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                                  </Button>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+
+                    {/* Pro Tip */}
+                    <div className="mt-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded-lg">
+                      <div className="flex items-start space-x-2">
+                        <Crown className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <h5 className="text-amber-400 font-medium text-sm mb-1">Pro Tip</h5>
+                          <p className="text-xs text-slate-300 font-body leading-relaxed">
+                            Combine different fixative categories for optimal performance. Marine + Woody oils create 
+                            exceptional longevity, while Clean + Balsamic oils provide excellent projection.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
               <TabsContent value="bottle" className="space-y-6">
                 <Card>
                   <CardHeader>
