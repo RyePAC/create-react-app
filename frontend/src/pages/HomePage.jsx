@@ -56,14 +56,14 @@ export const HomePage = () => {
               PREMIUM URBAN FRAGRANCES
             </Badge>
             <h1 className="text-5xl md:text-7xl font-display font-black text-white mb-6 leading-none tracking-tight">
-              Craft Your Own
+              Engineer Your Own
               <span className="block text-gradient-urban text-glow">
-                Signature Fragrance
+                Signature Protocol
               </span>
             </h1>
             <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed font-body font-light">
-              Design custom colognes and perfumes with premium ingredients. Choose your scent notes, 
-              customize your bottle, and create a fragrance that defines your urban edge.
+              Design precision-crafted colognes and perfumes with advanced scent technology. Select your molecular notes, 
+              customize your delivery system, and create a fragrance protocol that defines your signature presence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 px-8 py-3 shadow-lg shadow-blue-500/25">
