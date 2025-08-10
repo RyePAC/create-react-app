@@ -5,6 +5,7 @@ import { Header } from "./components/Header";
 import { HomePage } from "./pages/HomePage";
 import { FragranceBuilder } from "./pages/FragranceBuilder";
 import { MyFragrances } from "./pages/MyFragrances";
+import { SignatureFragrances } from "./pages/SignatureFragrances";
 import { Cart } from "./pages/Cart";
 import { Toaster } from "./components/ui/toaster";
 
@@ -17,6 +18,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/create" element={<FragranceBuilder />} />
+            <Route path="/signature" element={<SignatureFragrances />} />
             <Route path="/my-fragrances" element={<MyFragrances />} />
             <Route path="/cart" element={<Cart />} />
           </Routes>
