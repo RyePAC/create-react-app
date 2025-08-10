@@ -3,22 +3,22 @@ import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
-import { Palette, Heart, ShoppingBag, Sparkles, Droplet, Award } from 'lucide-react';
+import { Palette, Heart, ShoppingBag, Zap, Droplet, Award } from 'lucide-react';
 
 export const HomePage = () => {
   const features = [
     {
-      icon: <Palette className="h-8 w-8 text-amber-600" />,
+      icon: <Palette className="h-8 w-8 text-cyan-400" />,
       title: "Design Your Signature Scent",
       description: "Choose from premium top, middle, and base notes to create a fragrance that's uniquely yours"
     },
     {
-      icon: <Droplet className="h-8 w-8 text-blue-600" />,
+      icon: <Droplet className="h-8 w-8 text-blue-400" />,
       title: "Customize Your Bottle",
       description: "Select from elegant bottle designs and personalize with custom labels and colors"
     },
     {
-      icon: <Award className="h-8 w-8 text-green-600" />,
+      icon: <Award className="h-8 w-8 text-emerald-400" />,
       title: "Premium Quality",
       description: "All fragrances are crafted with the finest ingredients and professional-grade concentrations"
     }
@@ -51,31 +51,31 @@ export const HomePage = () => {
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <div className="max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-6 bg-amber-100 text-amber-800 border-amber-200">
-              <Sparkles className="h-3 w-3 mr-1" />
-              Premium Fragrance Creation
+            <Badge variant="secondary" className="mb-6 bg-slate-800 text-cyan-400 border-cyan-500/20 hover:bg-slate-800">
+              <Zap className="h-3 w-3 mr-1" />
+              Premium Urban Fragrances
             </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold text-stone-800 mb-6 leading-tight">
-              Create Your Own
-              <span className="block bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+              Craft Your Own
+              <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
                 Signature Fragrance
               </span>
             </h1>
-            <p className="text-xl text-stone-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
               Design custom colognes and perfumes with premium ingredients. Choose your scent notes, 
-              customize your bottle, and create a fragrance that's uniquely yours.
+              customize your bottle, and create a fragrance that defines your urban edge.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button asChild size="lg" className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0 px-8 py-3">
+              <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 px-8 py-3 shadow-lg shadow-blue-500/25">
                 <Link to="/create">
                   <Palette className="mr-2 h-5 w-5" />
                   Start Creating Now
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-stone-300 text-stone-700 hover:bg-stone-50 px-8 py-3">
+              <Button asChild variant="outline" size="lg" className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:text-cyan-400 px-8 py-3">
                 <Link to="/my-fragrances">
                   <Heart className="mr-2 h-5 w-5" />
-                  Browse Inspiration
+                  Browse Collection
                 </Link>
               </Button>
             </div>
@@ -84,25 +84,25 @@ export const HomePage = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-slate-900/50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-stone-800 mb-4">Why Choose FragranceCraft?</h2>
-            <p className="text-stone-600 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-white mb-4">Why Choose FragranceCraft?</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
               Experience the art of perfumery with our intuitive creation platform and premium ingredients
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="border-stone-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+              <Card key={index} className="border-slate-700 bg-slate-800/50 backdrop-blur hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-1">
                 <CardHeader className="text-center">
-                  <div className="mx-auto mb-4 p-3 bg-stone-50 rounded-full w-fit">
+                  <div className="mx-auto mb-4 p-3 bg-gradient-to-br from-slate-800 to-slate-700 rounded-full w-fit border border-slate-600">
                     {feature.icon}
                   </div>
-                  <CardTitle className="text-xl font-semibold text-stone-800">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl font-semibold text-white">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-center text-stone-600 leading-relaxed">
+                  <CardDescription className="text-center text-slate-400 leading-relaxed">
                     {feature.description}
                   </CardDescription>
                 </CardContent>
@@ -113,30 +113,30 @@ export const HomePage = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 px-4 bg-stone-50">
+      <section className="py-16 px-4 bg-gradient-to-b from-slate-900 to-zinc-900">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-stone-800 mb-4">What Our Creators Say</h2>
-            <p className="text-stone-600 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-white mb-4">What Our Creators Say</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
               Join thousands of satisfied customers who've created their perfect fragrance
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="border-stone-200 bg-white">
+              <Card key={index} className="border-slate-700 bg-slate-800/50 backdrop-blur">
                 <CardHeader>
                   <div className="flex items-center space-x-1 mb-2">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="text-amber-400 text-sm">★</span>
+                      <span key={i} className="text-cyan-400 text-sm">★</span>
                     ))}
                   </div>
-                  <CardTitle className="text-lg font-semibold text-stone-800">{testimonial.name}</CardTitle>
-                  <Badge variant="outline" className="w-fit text-xs">
+                  <CardTitle className="text-lg font-semibold text-white">{testimonial.name}</CardTitle>
+                  <Badge variant="outline" className="w-fit text-xs border-slate-600 text-slate-400">
                     Created: {testimonial.fragrance}
                   </Badge>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-stone-600 italic">"{testimonial.comment}"</p>
+                  <p className="text-slate-300 italic">"{testimonial.comment}"</p>
                 </CardContent>
               </Card>
             ))}
@@ -145,21 +145,21 @@ export const HomePage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-amber-50 to-orange-50 border-t border-stone-200">
+      <section className="py-20 px-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border-t border-slate-800">
         <div className="container mx-auto text-center">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl font-bold text-stone-800 mb-6">Ready to Create Your Signature Scent?</h2>
-            <p className="text-xl text-stone-600 mb-8">
-              Start your fragrance journey today. Design, customize, and order your unique cologne or perfume.
+            <h2 className="text-4xl font-bold text-white mb-6">Ready to Create Your Signature Scent?</h2>
+            <p className="text-xl text-slate-300 mb-8">
+              Start your fragrance journey today. Design, customize, and order your unique urban cologne or perfume.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button asChild size="lg" className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0 px-8 py-3">
+              <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 px-8 py-3 shadow-lg shadow-blue-500/25">
                 <Link to="/create">
-                  <Sparkles className="mr-2 h-5 w-5" />
+                  <Zap className="mr-2 h-5 w-5" />
                   Begin Your Creation
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-stone-300 text-stone-700 hover:bg-white px-8 py-3">
+              <Button asChild variant="outline" size="lg" className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:text-cyan-400 px-8 py-3">
                 <Link to="/my-fragrances">
                   <ShoppingBag className="mr-2 h-5 w-5" />
                   View Sample Fragrances
