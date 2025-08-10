@@ -85,8 +85,8 @@ export const FragranceBuilder = () => {
   const renderNoteSelection = (category, categoryNotes) => (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-white capitalize">{category} Notes</h3>
-        <Badge variant="outline" className="border-slate-600 text-slate-400">{selectedNotes[category].length}/3</Badge>
+        <h3 className="font-display font-semibold text-white capitalize tracking-tight">{category} Notes</h3>
+        <Badge variant="outline" className="border-slate-600 text-slate-400 font-mono text-xs">{selectedNotes[category].length}/3</Badge>
       </div>
       <div className="grid gap-3">
         {categoryNotes.map(note => {
@@ -105,10 +105,10 @@ export const FragranceBuilder = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2">
-                      <h4 className="font-medium text-white">{note.name}</h4>
+                      <h4 className="font-display font-medium text-white tracking-tight">{note.name}</h4>
                       <Badge 
                         variant={isSelected ? "default" : "secondary"} 
-                        className={`text-xs ${
+                        className={`text-xs font-mono ${
                           isSelected 
                             ? "bg-cyan-600 text-white" 
                             : "bg-slate-700 text-slate-300"
@@ -117,8 +117,8 @@ export const FragranceBuilder = () => {
                         {note.category}
                       </Badge>
                     </div>
-                    <p className="text-sm text-slate-400 mt-1">{note.description}</p>
-                    <p className="text-xs text-slate-500 mt-1">Intensity: {note.intensity}</p>
+                    <p className="text-sm text-slate-400 mt-1 font-body leading-relaxed">{note.description}</p>
+                    <p className="text-xs text-slate-500 mt-1 font-mono">Intensity: {note.intensity}</p>
                   </div>
                   <Button 
                     size="sm" 
