@@ -50,6 +50,87 @@ export const labelColors = [
   { id: 'burgundy', name: 'Burgundy', color: '#722F37' }
 ];
 
+export const premiumFixatives = [
+  {
+    id: 'ambergris-synthetic',
+    name: 'Synthetic Ambergris Oil',
+    category: 'Marine',
+    intensity: 'Strong',
+    description: 'Ultra-premium marine fixative that dramatically extends fragrance longevity by 6-8 hours',
+    longDescription: 'Our signature synthetic ambergris oil provides exceptional fixative properties, creating a smooth, warm base that allows other notes to bloom naturally while ensuring your fragrance lasts all day. This marine-inspired oil adds subtle oceanic depth.',
+    price: 35,
+    longevityBoost: '6-8 hours',
+    sillage: 'Moderate',
+    premium: true,
+    rarity: 'ultra-rare'
+  },
+  {
+    id: 'white-musk-oil',
+    name: 'White Musk Carrier Oil',
+    category: 'Clean',
+    intensity: 'Medium',
+    description: 'Clean, skin-like fixative oil that enhances projection and adds 4-5 hours of wear time',
+    longDescription: 'This refined white musk oil acts as a superior carrier base, enhancing the projection of your custom fragrance while adding a clean, skin-like quality. Creates a personal scent bubble that draws people closer.',
+    price: 25,
+    longevityBoost: '4-5 hours',
+    sillage: 'Strong',
+    premium: true,
+    rarity: 'rare'
+  },
+  {
+    id: 'iso-e-super-oil',
+    name: 'ISO E Super Enhancer',
+    category: 'Woody',
+    intensity: 'Light',
+    description: 'Invisible woody fixative that makes fragrances last 5-6 hours longer with magnetic appeal',
+    longDescription: 'The legendary ISO E Super in oil form creates an invisible woody halo around your fragrance. Known for its magnetic properties, it extends wear time while adding subconscious appeal and sophistication to any blend.',
+    price: 40,
+    longevityBoust: '5-6 hours',
+    sillage: 'Subtle',
+    premium: true,
+    rarity: 'ultra-rare'
+  },
+  {
+    id: 'benzoin-resin-oil',
+    name: 'Benzoin Resin Fixative',
+    category: 'Balsamic',
+    intensity: 'Strong',
+    description: 'Rich balsamic oil that provides 4-6 hours extra longevity with warm, vanilla-like depth',
+    longDescription: 'Premium benzoin resin oil extracted from Styrax trees provides exceptional fixative properties. Adds warm, vanilla-balsamic depth while significantly extending fragrance performance. Perfect for evening and cold weather wear.',
+    price: 30,
+    longevityBoost: '4-6 hours',
+    sillage: 'Moderate',
+    premium: true,
+    rarity: 'rare'
+  },
+  {
+    id: 'sandalwood-mysore-oil',
+    name: 'Mysore Sandalwood Oil',
+    category: 'Woody',
+    intensity: 'Medium',
+    description: 'Legendary fixative oil from Indian Mysore sandalwood, extends wear by 5-7 hours',
+    longDescription: 'Authentic Mysore sandalwood oil, considered the gold standard of natural fixatives. This creamy, lactonic oil not only extends fragrance longevity but adds incomparable depth and sophistication to any blend.',
+    price: 50,
+    longevityBoost: '5-7 hours',
+    sillage: 'Moderate',
+    premium: true,
+    rarity: 'legendary'
+  },
+  {
+    id: 'civet-synthetic-oil',
+    name: 'Synthetic Civet Oil',
+    category: 'Animalic',
+    intensity: 'Strong',
+    description: 'Powerful animalic fixative that creates 7-9 hours longevity with magnetic presence',
+    longDescription: 'Our ethically-sourced synthetic civet oil provides the most powerful fixative properties available. Creates magnetic presence and extends fragrance performance beyond 8 hours. Use sparingly for extraordinary longevity.',
+    price: 60,
+    longevityBoost: '7-9 hours',
+    sillage: 'Very Strong',
+    premium: true,
+    rarity: 'legendary'
+  }
+];
+
 export const signatureFragrances = [
   {
     id: 'urban-noir',
