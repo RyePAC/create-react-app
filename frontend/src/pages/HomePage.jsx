@@ -87,9 +87,9 @@ export const HomePage = () => {
       <section className="py-16 px-4 bg-slate-900/50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-display font-bold text-white mb-4 tracking-tight">Why Choose FragranceCraft?</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-4 tracking-tight">Why Choose Scent Protocol?</h2>
             <p className="text-slate-400 max-w-2xl mx-auto font-body">
-              Experience the art of perfumery with our intuitive creation platform and premium ingredients
+              Experience precision fragrance engineering with our advanced creation platform and molecular-grade ingredients
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
