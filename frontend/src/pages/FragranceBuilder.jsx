@@ -313,23 +313,23 @@ export const FragranceBuilder = () => {
 
           {/* Right Panel - Preview & Actions */}
           <div className="space-y-6">
-            <Card className="sticky top-24">
+            <Card className="sticky top-24 border-slate-700 bg-slate-800/50 backdrop-blur">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <Sparkles className="h-5 w-5 text-amber-600" />
-                  <span>Your Creation</span>
+                  <Sparkles className="h-5 w-5 text-cyan-400" />
+                  <span className="text-white">Your Creation</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <h3 className="font-medium text-stone-800 mb-2">
+                  <h3 className="font-medium text-white mb-2">
                     {fragranceName || 'Untitled Fragrance'}
                   </h3>
                   <div className="space-y-2 text-sm">
                     {selectedNotes.top.length > 0 && (
                       <div>
-                        <span className="font-medium text-stone-700">Top: </span>
-                        <span className="text-stone-600">
+                        <span className="font-medium text-slate-300">Top: </span>
+                        <span className="text-slate-400">
                           {selectedNotes.top.map(id => 
                             scentCategories.top.find(n => n.id === id)?.name
                           ).join(', ')}
@@ -338,8 +338,8 @@ export const FragranceBuilder = () => {
                     )}
                     {selectedNotes.middle.length > 0 && (
                       <div>
-                        <span className="font-medium text-stone-700">Middle: </span>
-                        <span className="text-stone-600">
+                        <span className="font-medium text-slate-300">Middle: </span>
+                        <span className="text-slate-400">
                           {selectedNotes.middle.map(id => 
                             scentCategories.middle.find(n => n.id === id)?.name
                           ).join(', ')}
@@ -348,8 +348,8 @@ export const FragranceBuilder = () => {
                     )}
                     {selectedNotes.base.length > 0 && (
                       <div>
-                        <span className="font-medium text-stone-700">Base: </span>
-                        <span className="text-stone-600">
+                        <span className="font-medium text-slate-300">Base: </span>
+                        <span className="text-slate-400">
                           {selectedNotes.base.map(id => 
                             scentCategories.base.find(n => n.id === id)?.name
                           ).join(', ')}
@@ -359,38 +359,38 @@ export const FragranceBuilder = () => {
                   </div>
                 </div>
 
-                <Separator />
+                <Separator className="bg-slate-700" />
 
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-stone-600">Bottle:</span>
-                    <span className="text-stone-800">{bottleDesigns.find(b => b.id === selectedBottle)?.name}</span>
+                    <span className="text-slate-400">Bottle:</span>
+                    <span className="text-white">{bottleDesigns.find(b => b.id === selectedBottle)?.name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-stone-600">Concentration:</span>
-                    <span className="text-stone-800">{concentrationLevels.find(c => c.id === concentration)?.name}</span>
+                    <span className="text-slate-400">Concentration:</span>
+                    <span className="text-white">{concentrationLevels.find(c => c.id === concentration)?.name}</span>
                   </div>
                   {labelText && (
                     <div className="flex justify-between">
-                      <span className="text-stone-600">Label:</span>
-                      <span className="text-stone-800">"{labelText}"</span>
+                      <span className="text-slate-400">Label:</span>
+                      <span className="text-white">"{labelText}"</span>
                     </div>
                   )}
                 </div>
 
-                <Separator />
+                <Separator className="bg-slate-700" />
 
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-stone-800 mb-1">${currentPrice}</div>
-                  <p className="text-xs text-stone-600">50ml bottle</p>
+                  <div className="text-2xl font-bold text-white mb-1">${currentPrice}</div>
+                  <p className="text-xs text-slate-500">50ml bottle</p>
                 </div>
 
                 <div className="space-y-3">
-                  <Button onClick={saveFragrance} variant="outline" className="w-full">
+                  <Button onClick={saveFragrance} variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-cyan-400">
                     <Save className="mr-2 h-4 w-4" />
                     Save to Collection
                   </Button>
-                  <Button onClick={addToCart} className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0">
+                  <Button onClick={addToCart} className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 shadow-lg shadow-blue-500/25">
                     <ShoppingCart className="mr-2 h-4 w-4" />
                     Add to Cart
                   </Button>
