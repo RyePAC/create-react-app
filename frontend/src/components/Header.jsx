@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { Palette, Heart, ShoppingCart, Zap } from 'lucide-react';
+import { Palette, Heart, ShoppingCart, Zap, Crown } from 'lucide-react';
 import { cartItems } from '../data/mock';
 
 export const Header = () => {
@@ -37,13 +37,22 @@ export const Header = () => {
               Home
             </Link>
             <Link
+              to="/signature"
+              className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-cyan-400 ${
+                isActive('/signature') ? 'text-cyan-400' : 'text-slate-300'
+              }`}
+            >
+              <Crown className="h-4 w-4" />
+              <span>Signature Collection</span>
+            </Link>
+            <Link
               to="/create"
               className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-cyan-400 ${
                 isActive('/create') ? 'text-cyan-400' : 'text-slate-300'
               }`}
             >
               <Palette className="h-4 w-4" />
-              <span>Create Fragrance</span>
+              <span>Create Custom</span>
             </Link>
             <Link
               to="/my-fragrances"
