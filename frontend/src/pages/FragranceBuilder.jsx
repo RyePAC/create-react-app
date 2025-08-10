@@ -85,8 +85,8 @@ export const FragranceBuilder = () => {
   const renderNoteSelection = (category, categoryNotes) => (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-stone-800 capitalize">{category} Notes</h3>
-        <Badge variant="outline">{selectedNotes[category].length}/3</Badge>
+        <h3 className="font-semibold text-white capitalize">{category} Notes</h3>
+        <Badge variant="outline" className="border-slate-600 text-slate-400">{selectedNotes[category].length}/3</Badge>
       </div>
       <div className="grid gap-3">
         {categoryNotes.map(note => {
@@ -95,7 +95,9 @@ export const FragranceBuilder = () => {
             <Card 
               key={note.id} 
               className={`cursor-pointer transition-all duration-200 ${
-                isSelected ? 'ring-2 ring-amber-500 bg-amber-50' : 'hover:shadow-md hover:bg-stone-50'
+                isSelected 
+                  ? 'ring-2 ring-cyan-500 bg-cyan-500/10 border-cyan-500/20' 
+                  : 'hover:shadow-lg hover:bg-slate-700/50 border-slate-700 bg-slate-800/30'
               }`}
               onClick={() => isSelected ? removeNote(note.id, category) : addNote(note.id, category)}
             >
@@ -103,18 +105,29 @@ export const FragranceBuilder = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2">
-                      <h4 className="font-medium text-stone-800">{note.name}</h4>
-                      <Badge variant={isSelected ? "default" : "secondary"} className="text-xs">
+                      <h4 className="font-medium text-white">{note.name}</h4>
+                      <Badge 
+                        variant={isSelected ? "default" : "secondary"} 
+                        className={`text-xs ${
+                          isSelected 
+                            ? "bg-cyan-600 text-white" 
+                            : "bg-slate-700 text-slate-300"
+                        }`}
+                      >
                         {note.category}
                       </Badge>
                     </div>
-                    <p className="text-sm text-stone-600 mt-1">{note.description}</p>
-                    <p className="text-xs text-stone-500 mt-1">Intensity: {note.intensity}</p>
+                    <p className="text-sm text-slate-400 mt-1">{note.description}</p>
+                    <p className="text-xs text-slate-500 mt-1">Intensity: {note.intensity}</p>
                   </div>
                   <Button 
                     size="sm" 
                     variant={isSelected ? "destructive" : "outline"}
-                    className="ml-4"
+                    className={`ml-4 ${
+                      isSelected 
+                        ? "bg-red-600 hover:bg-red-700" 
+                        : "border-slate-600 text-slate-300 hover:bg-slate-700"
+                    }`}
                   >
                     {isSelected ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                   </Button>
