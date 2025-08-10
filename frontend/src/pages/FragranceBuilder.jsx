@@ -8,11 +8,12 @@ import { Separator } from '../components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { toast } from '../hooks/use-toast';
-import { scentCategories, bottleDesigns, concentrationLevels, labelColors, calculatePrice } from '../data/mock';
-import { Plus, Minus, Sparkles, Palette, ShoppingCart, Save } from 'lucide-react';
+import { scentCategories, bottleDesigns, concentrationLevels, labelColors, premiumFixatives, calculatePrice } from '../data/mock';
+import { Plus, Minus, Sparkles, Palette, ShoppingCart, Save, Droplet, Crown, Clock } from 'lucide-react';
 
 export const FragranceBuilder = () => {
   const [selectedNotes, setSelectedNotes] = useState({ top: [], middle: [], base: [] });
+  const [selectedFixatives, setSelectedFixatives] = useState([]);
   const [selectedBottle, setSelectedBottle] = useState('classic');
   const [concentration, setConcentration] = useState('edt');
   const [fragranceName, setFragranceName] = useState('');
@@ -21,9 +22,9 @@ export const FragranceBuilder = () => {
   const [currentPrice, setCurrentPrice] = useState(0);
 
   useEffect(() => {
-    const price = calculatePrice(selectedNotes, selectedBottle, concentration, labelText.length > 0);
+    const price = calculatePrice(selectedNotes, selectedBottle, concentration, labelText.length > 0, selectedFixatives);
     setCurrentPrice(price);
-  }, [selectedNotes, selectedBottle, concentration, labelText]);
+  }, [selectedNotes, selectedBottle, concentration, labelText, selectedFixatives]);
 
   const addNote = (noteId, category) => {
     if (selectedNotes[category].length >= 3) {
@@ -48,6 +49,43 @@ export const FragranceBuilder = () => {
       ...prev,
       [category]: prev[category].filter(id => id !== noteId)
     }));
+  };
+
+  const addFixative = (fixativeId) => {
+    if (selectedFixatives.length >= 2) {
+      toast({
+        title: "Maximum fixatives reached",
+        description: "You can select up to 2 premium fixative oils for optimal performance.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (!selectedFixatives.includes(fixativeId)) {
+      setSelectedFixatives(prev => [...prev, fixativeId]);
+      const fixative = premiumFixatives.find(f => f.id === fixativeId);
+      toast({
+        title: "Premium Fixative Added!",
+        description: `${fixative.name} will extend your fragrance longevity by ${fixative.longevityBoost}.`,
+      });
+    }
+  };
+
+  const removeFixative = (fixativeId) => {
+    setSelectedFixatives(prev => prev.filter(id => id !== fixativeId));
+  };
+
+  const calculateTotalLongevity = () => {
+    const baseHours = concentration === 'edt' ? 4 : concentration === 'edp' ? 6 : 8;
+    const fixativeBonus = selectedFixatives.reduce((total, fixativeId) => {
+      const fixative = premiumFixatives.find(f => f.id === fixativeId);
+      if (fixative) {
+        const hours = parseInt(fixative.longevityBoost.split('-')[0]);
+        return total + hours;
+      }
+      return total;
+    }, 0);
+    return baseHours + fixativeBonus;
   };
 
   const saveFragrance = () => {
