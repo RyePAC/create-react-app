@@ -579,6 +579,12 @@ export const FragranceBuilder = () => {
                     <span className="text-slate-400">Concentration:</span>
                     <span className="text-white">{concentrationLevels.find(c => c.id === concentration)?.name}</span>
                   </div>
+                  {selectedFixatives.length > 0 && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Longevity:</span>
+                      <span className="text-cyan-400 font-mono">{calculateTotalLongevity()}+ hours</span>
+                    </div>
+                  )}
                   {labelText && (
                     <div className="flex justify-between">
                       <span className="text-slate-400">Label:</span>
