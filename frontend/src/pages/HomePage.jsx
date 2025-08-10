@@ -87,8 +87,8 @@ export const HomePage = () => {
       <section className="py-16 px-4 bg-slate-900/50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Why Choose FragranceCraft?</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-display font-bold text-white mb-4 tracking-tight">Why Choose FragranceCraft?</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto font-body">
               Experience the art of perfumery with our intuitive creation platform and premium ingredients
             </p>
           </div>
@@ -99,10 +99,10 @@ export const HomePage = () => {
                   <div className="mx-auto mb-4 p-3 bg-gradient-to-br from-slate-800 to-slate-700 rounded-full w-fit border border-slate-600">
                     {feature.icon}
                   </div>
-                  <CardTitle className="text-xl font-semibold text-white">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl font-display font-semibold text-white tracking-tight">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-center text-slate-400 leading-relaxed">
+                  <CardDescription className="text-center text-slate-400 leading-relaxed font-body">
                     {feature.description}
                   </CardDescription>
                 </CardContent>
