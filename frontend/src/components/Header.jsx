@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { Palette, Heart, ShoppingCart, Sparkles } from 'lucide-react';
+import { Palette, Heart, ShoppingCart, Zap } from 'lucide-react';
 import { cartItems } from '../data/mock';
 
 export const Header = () => {
@@ -12,32 +12,34 @@ export const Header = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-50">
+    <header className="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="p-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg">
-              <Sparkles className="h-6 w-6 text-white" />
+          <Link to="/" className="flex items-center space-x-3">
+            <div className="p-2 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl shadow-lg shadow-blue-500/20">
+              <Zap className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-stone-800">FragranceCraft</h1>
-              <p className="text-xs text-stone-600">Create Your Signature Scent</p>
+              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                FragranceCraft
+              </h1>
+              <p className="text-xs text-slate-400">Urban Signature Scents</p>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-8">
             <Link
               to="/"
-              className={`text-sm font-medium transition-colors hover:text-amber-600 ${
-                isActive('/') ? 'text-amber-600' : 'text-stone-600'
+              className={`text-sm font-medium transition-colors hover:text-cyan-400 ${
+                isActive('/') ? 'text-cyan-400' : 'text-slate-300'
               }`}
             >
               Home
             </Link>
             <Link
               to="/create"
-              className={`flex items-center space-x-1 text-sm font-medium transition-colors hover:text-amber-600 ${
-                isActive('/create') ? 'text-amber-600' : 'text-stone-600'
+              className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-cyan-400 ${
+                isActive('/create') ? 'text-cyan-400' : 'text-slate-300'
               }`}
             >
               <Palette className="h-4 w-4" />
@@ -45,27 +47,27 @@ export const Header = () => {
             </Link>
             <Link
               to="/my-fragrances"
-              className={`flex items-center space-x-1 text-sm font-medium transition-colors hover:text-amber-600 ${
-                isActive('/my-fragrances') ? 'text-amber-600' : 'text-stone-600'
+              className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-cyan-400 ${
+                isActive('/my-fragrances') ? 'text-cyan-400' : 'text-slate-300'
               }`}
             >
               <Heart className="h-4 w-4" />
-              <span>My Fragrances</span>
+              <span>My Collection</span>
             </Link>
           </nav>
 
           <div className="flex items-center space-x-4">
-            <Button asChild variant="ghost" size="sm" className="relative">
+            <Button asChild variant="ghost" size="sm" className="relative text-slate-300 hover:text-cyan-400 hover:bg-slate-800">
               <Link to="/cart">
                 <ShoppingCart className="h-4 w-4" />
                 {cartCount > 0 && (
-                  <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs">
+                  <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-gradient-to-r from-blue-600 to-cyan-600 border-0">
                     {cartCount}
                   </Badge>
                 )}
               </Link>
             </Button>
-            <Button asChild size="sm" className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0">
+            <Button asChild size="sm" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 shadow-lg shadow-blue-500/25">
               <Link to="/create">
                 Start Creating
               </Link>
