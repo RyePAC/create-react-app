@@ -148,9 +148,9 @@ export const HomePage = () => {
       <section className="py-20 px-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border-t border-slate-800">
         <div className="container mx-auto text-center">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl font-bold text-white mb-6">Ready to Create Your Signature Scent?</h2>
+            <h2 className="text-4xl font-bold text-white mb-6">Ready to Engineer Your Signature Protocol?</h2>
             <p className="text-xl text-slate-300 mb-8">
-              Start your fragrance journey today. Design, customize, and order your unique urban cologne or perfume.
+              Start your precision fragrance journey today. Design, optimize, and deploy your unique scent technology.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 px-8 py-3 shadow-lg shadow-blue-500/25">
