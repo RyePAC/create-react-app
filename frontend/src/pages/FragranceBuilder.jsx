@@ -182,9 +182,9 @@ export const FragranceBuilder = () => {
     <div className="min-h-screen py-8 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-display font-bold text-white mb-4 tracking-tight">Create Your Signature Fragrance</h1>
+          <h1 className="text-4xl font-display font-bold text-white mb-4 tracking-tight">Engineer Your Signature Protocol</h1>
           <p className="text-slate-400 max-w-2xl mx-auto font-body">
-            Design your perfect scent by selecting premium notes, customizing your bottle, and choosing concentration levels.
+            Design your precision scent by selecting molecular notes, optimizing longevity systems, and choosing delivery mechanisms.
           </p>
         </div>
 
