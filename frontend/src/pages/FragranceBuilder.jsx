@@ -172,8 +172,8 @@ export const FragranceBuilder = () => {
               <TabsContent value="notes" className="space-y-6">
                 <Card className="border-slate-700 bg-slate-800/50 backdrop-blur">
                   <CardHeader>
-                    <CardTitle className="text-white">Select Your Scent Notes</CardTitle>
-                    <CardDescription className="text-slate-400">
+                    <CardTitle className="text-white font-display">Select Your Scent Notes</CardTitle>
+                    <CardDescription className="text-slate-400 font-body">
                       Choose up to 3 notes from each category to create your unique fragrance pyramid.
                     </CardDescription>
                   </CardHeader>
