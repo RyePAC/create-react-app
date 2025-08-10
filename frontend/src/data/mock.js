@@ -311,12 +311,18 @@ export const cartItems = [
 ];
 
 // Pricing calculator
-export const calculatePrice = (notes, bottle, concentration, customLabel = false) => {
+export const calculatePrice = (notes, bottle, concentration, customLabel = false, selectedFixatives = []) => {
   const basePrice = 50;
   const notePrice = (notes.top?.length || 0) * 8 + (notes.middle?.length || 0) * 10 + (notes.base?.length || 0) * 12;
   const bottlePrice = bottleDesigns.find(b => b.id === bottle)?.price || 25;
   const concentrationPrice = concentrationLevels.find(c => c.id === concentration)?.price || 0;
   const labelPrice = customLabel ? 15 : 0;
   
-  return basePrice + notePrice + bottlePrice + concentrationPrice + labelPrice;
+  // Calculate fixative oils price
+  const fixativePrice = selectedFixatives.reduce((total, fixativeId) => {
+    const fixative = premiumFixatives.find(f => f.id === fixativeId);
+    return total + (fixative ? fixative.price : 0);
+  }, 0);
+  
+  return basePrice + notePrice + bottlePrice + concentrationPrice + labelPrice + fixativePrice;
 };
